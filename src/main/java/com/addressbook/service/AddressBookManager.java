@@ -3,7 +3,7 @@ package com.addressbook.service;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
-
+//class
 public class AddressBookManager {
     Map<String, AddressBook> addressBooks = new HashMap<>();
     Scanner sc = new Scanner(System.in);
@@ -19,7 +19,7 @@ public class AddressBookManager {
 
         addressBooks.put(name, new AddressBook());
 
-        System.out.println("Address Book created successfully!");
+        System.out.println("Address Book created successfully");
     }
 
     public AddressBook getAddressBook() {
