@@ -17,7 +17,7 @@ public class Contact {
     public Contact() {
     }
 
-    // Parameterized Constructor
+    // Parameterized Constructor  
     public Contact(String firstName, String lastName, String address, String city,
                    String state, String zip, String phoneNumber, String email) {
 
