@@ -1,5 +1,6 @@
 package com.addressbook;
 
+import com.addressbook.model.Contact;
 import com.addressbook.service.AddressBook;
 import com.addressbook.service.AddressBookManager;
 import org.springframework.boot.SpringApplication;
@@ -45,7 +46,10 @@ public class AddressBookAppApplication {
 					int option = sc.nextInt();
 					sc.nextLine();
 
-					if (option == 1) book.addContact();
+					if (option == 1) {
+						Contact contact = book.addContact();
+						manager.addToCityAndStateMap(contact);
+					}
 					else if (option == 2) book.editContact();
 					else if (option == 3) book.deleteContact();
 					else if (option == 4) book.displayContacts();
