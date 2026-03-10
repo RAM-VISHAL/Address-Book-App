@@ -3,7 +3,7 @@ package com.addressbook.service;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import com.example.demo.model.Contact;
+import com.addressbook.model.Contact;
 
 public class AddressBook {
     ArrayList<Contact> contactList = new ArrayList<>();
@@ -74,21 +74,28 @@ public class AddressBook {
     }
 
     public void deleteContact() {
-
         System.out.println("Enter the First Name of the contact to delete:");
         String name = sc.nextLine();
 
         for (int i = 0; i < contactList.size(); i++) {
 
             if (contactList.get(i).getFirstName().equalsIgnoreCase(name)) {
-
                 contactList.remove(i);
-
                 System.out.println("Contact deleted successfully!");
                 return;
             }
         }
 
         System.out.println("Contact not found.");
+    }
+
+    public void displayContacts() {
+        if (contactList.isEmpty()) {
+            System.out.println("No contacts available.");
+            return;
+        }
+        for (Contact contact : contactList) {
+            System.out.println(contact);
+        }
     }
 }
