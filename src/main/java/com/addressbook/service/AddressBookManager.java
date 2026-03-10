@@ -3,7 +3,7 @@ package com.addressbook.service;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
-//class
+
 public class AddressBookManager {
     Map<String, AddressBook> addressBooks = new HashMap<>();
     Scanner sc = new Scanner(System.in);
@@ -19,7 +19,7 @@ public class AddressBookManager {
 
         addressBooks.put(name, new AddressBook());
 
-        System.out.println("Address Book created successfully");
+        System.out.println("Address Book created successfully!");
     }
 
     public AddressBook getAddressBook() {
@@ -32,5 +32,34 @@ public class AddressBookManager {
         }
 
         return addressBooks.get(name);
+    }
+
+    public void searchByCity() {
+        System.out.println("Enter City:");
+        String city = sc.nextLine();
+
+        addressBooks.values()
+                .stream()
+                .flatMap(book -> book.getContacts().stream())
+                .filter(contact -> contact.getCity().equalsIgnoreCase(city))
+                .forEach(System.out::println);
+    }
+
+    public void searchByState() {
+
+        System.out.println("Enter State:");
+        String state = sc.nextLine();
+
+        addressBooks.values()
+                .stream()
+                .flatMap(book -> book.getContacts().stream())
+                .filter(contact -> contact.getState().equalsIgnoreCase(state))
+                .forEach(System.out::println);
+    }
+
+    public void displayAddressBooks() {
+        for(String addressBook : addressBooks.keySet()) {
+            System.out.println(addressBook);
+        }
     }
 }

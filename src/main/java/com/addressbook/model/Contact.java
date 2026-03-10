@@ -48,8 +48,8 @@ public class Contact {
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
-
-    public String getAddress() {
+//
+    public String getAddress(){
         return address;
     }
 
